@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+    <div style="position: absolute; top: 20px; left: 20px;">
+        <button onclick="toggleDarkMode()" style="background: none; border: 1px solid gray; padding: 5px 10px; cursor: pointer; border-radius: 5px;">
+            🌙 Mode Nuit
+        </button>
+    </div>
+
+    <div class="card">
+        <div style="text-align: right; margin-bottom: 10px;">
+            <a href="{{ url_for('logout') }}" style="color: #e74c3c; text-decoration: none; font-weight: bold;">
+                Logout 🚪
+            </a>
+        </div>
+        
+        <h1>Habit Hero 🏆</h1>
+        <p class="subtitle">:أيام الانضباط المتتالية</p>
+
+        <div class="citation-box" style="background-color: #fff3cd; color: #856404; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid #ffeeba;">
+            <strong>💡 Conseil du jour :</strong><br>
+            <i>"{{ citation }}"</i>
+        </div>
+        
+        <div class="counter">{{ count }}</div>
+
+        <div style="margin-bottom: 5px; text-align: left; font-size: 0.9em; color: gray;">
+            Progression vers le prochain niveau :
+        </div>
+        <div class="progress-container" style="background-color: #e0e0e0; border-radius: 20px; height: 20px; width: 100%; margin-bottom: 20px; overflow: hidden;">
+            <div class="progress-fill" style="width: {{ (count % 10) * 10 }}%; background-color: #4caf50; height: 100%; transition: width 0.5s;"></div>
+        </div>
+
+        <p style="color: gray; margin-bottom: 20px;">Last success: {{ time }}</p>
+        
+        <div class="button-container">
+            <form action="/increment" method="POST">
+                <button type="submit" class="btn-primary">لقد نجحت اليوم! +1</button>
+            </form>
+
+            <form action="/reset" method="POST">
+                <button type="submit" class="btn-reset">إعادة تعيين (Reset)</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            // Cela ajoute ou enlève la classe "dark-mode" au corps de la page
+            document.body.classList.toggle("dark-mode");
+            
+            // Petit bonus : Sauvegarder le choix pour ne pas le perdre au rechargement (Optionnel mais pro)
+            if (document.body.classList.contains("dark-mode")) {
+                localStorage.setItem("theme", "dark");
+            } else {
+                localStorage.setItem("theme", "light");
+            }
+        }
+
+        // Vérifier si l'utilisateur avait déjà mis le mode nuit avant
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode");
+        }
+    </script>
+
+{% endblock %}
